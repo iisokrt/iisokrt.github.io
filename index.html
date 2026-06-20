@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMM Panel API Entegrasyonu ve PHP/JSON Örnekleri</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; color: #333; }
+        h1 { color: #2b6cb0; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+        h2 { color: #2d3748; margin-top: 30px; }
+        pre { background: #edf2f7; padding: 15px; border-radius: 5px; overflow-x: auto; font-family: monospace; }
+        a { color: #3182ce; text-decoration: none; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <h1>SMM Panel API Entegrasyonu ve PHP/JSON Örnekleri</h1>
+    <p>Sosyal medya hizmeti satan bayiler ve ajanslar için sipariş süreçlerini otomatikleştirmek, iş verimliliğini artıran en önemli unsurdur. Bu kılavuzda, bir SMM Panel API'sinin PHP ve JSON formatında nasıl entegre edileceğini teknik detaylarıyla ele alıyoruz.</p>
+
+    <h2>API Bağlantısı Kurulumu (JSON Post Örneği)</h2>
+    <p>SMM panelleri genellikle RESTful API mimarisini kullanır. İstekler POST metoduyla gönderilir ve JSON formatında yanıtlanır. Aşağıda temel bir sipariş oluşturma (Add Order) isteğinin PHP cURL kütüphanesi ile nasıl yapılacağı gösterilmiştir:</p>
+
+    <pre>
+&lt;?php
+$api_url = 'https://lerosmm.com/api/v2';
+$post_fields = [
+    'key'      => 'SİZİN_API_ANAHTARINIZ',
+    'action'   => 'add',
+    'service'  => 101, // Servis ID
+    'link'     => 'https://instagram.com/kullanici',
+    'quantity' => 1000
+];
+
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, $api_url);
+curl_setopt($ch, CURLOPT_POST, 1);
+curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($post_fields));
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+$response = curl_exec($ch);
+curl_close($ch);
+
+$result = json_decode($response, true);
+print_r($result);
+?&gt;
+    </pre>
+
+    <h2>Otomasyon Süreçlerinde Dikkat Edilmesi Gerekenler</h2>
+    <p>API entegrasyonu gerçekleştirirken siparişlerin durumlarını (Pending, In Progress, Completed, Partial) belirli aralıklarla sorgulamak (status check) ve müşterilerinize anlık bilgi akışı sağlamak önemlidir. Saniyede çok fazla istek göndermemek için istek aralarına (rate-limiting) dikkat edilmelidir.</p>
+    
+    <p>Projelerinizde kullanabileceğiniz, yüksek hızlı yanıt sürelerine ve kararlı sunucu altyapısına sahip entegrasyon çözümleri için en güncel dökümantasyon ve metotları barındıran <strong><a href="https://lerosmm.com/api" target="_blank">Lero SMM API</a></strong> adresini ziyaret edebilir, entegrasyon sürecinizi hemen başlatabilirsiniz.</p>
+
+</body>
+</html>
